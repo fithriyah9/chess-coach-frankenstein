@@ -1,0 +1,361 @@
+/* Chess Coach Frankenstein — base stylesheet
+   Design tokens and layout shell. Feature-specific styles will live in
+   per-feature partials loaded by their own templates. */
+
+:root {
+  --bg: #1a1a1e;
+  --surface: #24242b;
+  --border: #3a3a45;
+  --text: #e8e8ec;
+  --muted: #9a9aa5;
+  --accent: #7fb069;      /* board green */
+  --accent-warm: #e0a458; /* coach highlights */
+  --danger: #c96f6f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.app-header .tagline {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.app-main {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  margin-top: 0;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.placeholder-note {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Board feature ─────────────────────────────────────────────────────────── */
+
+/* FEN input row */
+.fen-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.fen-input {
+  flex: 1;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  min-width: 0; /* shrink inside flex */
+}
+
+.fen-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Status line */
+.board-status {
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.board-status--info  { color: var(--muted); }
+.board-status--warn  { color: var(--accent-warm); }
+.board-status--error { color: var(--danger); }
+
+/* Board wrapper holds grid + labels */
+.board-wrap {
+  display: grid;
+  grid-template-areas:
+    "ranks board"
+    ".     files";
+  grid-template-columns: 1.25rem 1fr;
+  grid-template-rows: 1fr 1.25rem;
+  max-width: 480px;
+}
+
+.board-grid {
+  grid-area: board;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.rank-labels {
+  grid-area: ranks;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding-right: 2px;
+}
+
+.file-labels {
+  grid-area: files;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+/* Individual squares */
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.square.light { background: #f0d9b5; }
+.square.dark  { background: #b58863; }
+
+/* Piece glyphs */
+.piece {
+  font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+  line-height: 1;
+  user-select: none;
+}
+
+.piece-white { color: #fff; text-shadow: 0 0 2px #333, 0 0 1px #333; }
+.piece-black { color: #111; text-shadow: 0 0 2px #fff9, 0 0 1px #fff9; }
+
+/* ── Coach feature ─────────────────────────────────────────────────────────── */
+
+.coach-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.coach-result {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.coach-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.coach-badge {
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: var(--border);
+  color: var(--text);
+}
+
+.coach-badge[data-severity="blunder"] { background: var(--danger); }
+.coach-badge[data-severity="mistake"] { background: var(--accent-warm); color: #111; }
+.coach-badge[data-severity="inaccuracy"] { background: #6a9fd8; }
+.coach-badge[data-severity="good"],
+.coach-badge[data-severity="best"],
+.coach-badge[data-severity="excellent"] { background: var(--accent); }
+
+.coach-muted {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+.coach-explanation {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 0.5rem;
+}
+
+.coach-concept {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--accent-warm);
+  margin: 0;
+}
+
+/* ── Drills feature ─────────────────────────────────────────────────────────── */
+
+/* Concept + difficulty selector row */
+.drill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.drill-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.drill-select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.drill-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Drill card */
+.drill-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.drill-badge {
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.drill-instruction {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0 0 0.75rem;
+}
+
+/* Move-input row inside the drill card */
+.drill-move-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Feedback block */
+.drill-feedback {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.drill-feedback--correct {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border: 1px solid var(--accent);
+}
+
+.drill-feedback--incorrect {
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  border: 1px solid var(--danger);
+}
+
+.drill-feedback-text {
+  margin: 0;
+}
+
+/* Running score line */
+.drill-score {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+
+/* Secondary button (Next drill →) */
+.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-secondary:hover {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

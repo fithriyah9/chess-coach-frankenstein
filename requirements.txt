@@ -1,0 +1,17 @@
+# Core web framework
+Flask==3.1.0
+
+# Python chess library (board representation, FEN parsing, move generation)
+chess==1.11.1
+
+# HTTP client for LLM API calls (coach layer)
+httpx==0.28.1
+
+# Environment variable loading
+python-dotenv==1.1.0
+
+# Testing (dev)
+pytest==8.3.5
+
+# Linting / formatting (dev)
+ruff==0.9.10

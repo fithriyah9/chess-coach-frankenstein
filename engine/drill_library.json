@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ks-001",
+    "concept": "King safety",
+    "difficulty": "beginner",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 4 5",
+    "correct_moves": ["e1g1"],
+    "instruction": "White to move. Castle kingside to get the king to safety.",
+    "explanation": "Castling kingside tucks the king behind the f-, g-, and h-pawns and connects the rooks, removing the king from the open central files."
+  },
+  {
+    "id": "ks-002",
+    "concept": "King safety",
+    "difficulty": "beginner",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/3B1N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "correct_moves": ["e1g1"],
+    "instruction": "White to move. The center is open — castle to put your king behind the pawn shelter.",
+    "explanation": "With the e-file under pressure, castling kingside is urgent: the king gains the shelter of the f-, g-, and h-pawns and the rooks connect."
+  },
+  {
+    "id": "ks-003",
+    "concept": "King safety",
+    "difficulty": "intermediate",
+    "fen": "r2qk2r/ppp2ppp/2npbn2/4p3/2B1P1b1/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 3 7",
+    "correct_moves": ["e8g8"],
+    "instruction": "Black to move. White has castled — now it is your king's turn.",
+    "explanation": "Castling kingside takes the black king off the dangerous e-file and gives it the shelter of the f-, g-, and h-pawns."
+  },
+  {
+    "id": "ks-004",
+    "concept": "King safety",
+    "difficulty": "intermediate",
+    "fen": "r1bqk2r/ppp2ppp/2n5/3pp1B1/4P3/2N2N2/PPP2PPP/R2QK2R w Kkq - 2 7",
+    "correct_moves": ["e1g1"],
+    "instruction": "White to move. Queenside is not an option with the queen parked on d1 — castle kingside.",
+    "explanation": "Castling kingside immediately shelters the white king, which is exposed on the open e-file with black pawns rolling in the center."
+  },
+  {
+    "id": "ks-005",
+    "concept": "King safety",
+    "difficulty": "advanced",
+    "fen": "2rqk2r/pp3ppp/2n1pn2/3p1b2/1b1P4/2NBP1N1/PP3PPP/R1BQK2R w KQk - 2 10",
+    "correct_moves": ["e1g1"],
+    "instruction": "White to move. Queenside looks risky with the open b-file and black bishop on b4. Castle kingside.",
+    "explanation": "Castling kingside avoids the dangerous queenside, where the bishop pair and open b-file give Black excellent attacking chances, and brings the rook toward the center."
+  },
+  {
+    "id": "tf-001",
+    "concept": "Tactical fork",
+    "difficulty": "beginner",
+    "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+    "correct_moves": ["d5c7"],
+    "instruction": "White to move. The knight can fork the king and the rook in one move.",
+    "explanation": "Nc7+ checks the king on e8 and attacks the undefended rook on a8 at the same time. After the king moves, the knight captures the rook."
+  },
+  {
+    "id": "tf-002",
+    "concept": "Tactical fork",
+    "difficulty": "beginner",
+    "fen": "k7/8/8/2n1n3/8/3P4/8/4K3 w - - 0 1",
+    "correct_moves": ["d3d4"],
+    "instruction": "White to move. Push the d-pawn to fork the two loose knights.",
+    "explanation": "d4 attacks both knights at once — on c5 and on e5. Neither knight can capture the pawn, so Black must give one up."
+  },
+  {
+    "id": "tf-003",
+    "concept": "Tactical fork",
+    "difficulty": "intermediate",
+    "fen": "k7/8/2r1p1q1/8/2N5/8/8/4K3 w - - 0 1",
+    "correct_moves": ["c4e5"],
+    "instruction": "White to move. The black rook and queen sit on the same rank, blocked by the e6 pawn. Find the knight fork.",
+    "explanation": "Ne5 forks the rook on c6 and the queen on g6. The e6 pawn blocks them from defending each other, so Black loses a piece."
+  },
+  {
+    "id": "tf-004",
+    "concept": "Tactical fork",
+    "difficulty": "intermediate",
+    "fen": "k7/8/8/1rpr4/4N3/8/8/4K3 w - - 0 1",
+    "correct_moves": ["e4c3"],
+    "instruction": "White to move. The black rooks are separated by their own c5 pawn. Find the knight fork.",
+    "explanation": "Nc3 forks the rooks on b5 and d5. The c5 pawn blocks them from defending each other, and nothing attacks the knight, so White wins a rook."
+  },
+  {
+    "id": "tf-005",
+    "concept": "Tactical fork",
+    "difficulty": "advanced",
+    "fen": "4k3/5qpp/4p3/5N2/8/8/8/4K3 w - - 0 1",
+    "correct_moves": ["f5d6"],
+    "instruction": "White to move. The knight is attacked by the queen — jump to a fork instead of retreating.",
+    "explanation": "Nd6+ forks the king on e8 and the queen on f7. Black must save the king, and after the queen is captured White has won a queen for a knight."
+  },
+  {
+    "id": "ps-001",
+    "concept": "Pin and skewer",
+    "difficulty": "beginner",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 3",
+    "correct_moves": ["b5a4"],
+    "instruction": "White to move. Your Bb5 pins the c6-knight. If you retreat Ba4, the pin is maintained — where should the bishop go to keep the pressure?",
+    "explanation": "Ba4 keeps the Ruy Lopez pin alive: the c6-knight is still pinned against the king and cannot safely move without exposing the e8 king to check."
+  },
+  {
+    "id": "ps-002",
+    "concept": "Pin and skewer",
+    "difficulty": "beginner",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p1B1/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 4 5",
+    "correct_moves": ["h7h6"],
+    "instruction": "Black to move. The g5-bishop pins your f6-knight against the queen. Challenge it.",
+    "explanation": "h6 attacks the pinning bishop on g5, forcing it to move or trade, which releases the pressure on the pinned knight."
+  },
+  {
+    "id": "ps-003",
+    "concept": "Pin and skewer",
+    "difficulty": "intermediate",
+    "fen": "r1bqkb1r/ppp2ppp/2n2n2/8/3pP3/5N2/PPP1BPPP/RNBQK2R w - - 0 5",
+    "correct_moves": ["e2b5"],
+    "instruction": "White to move. Play Bb5 to pin the knight on c6 against the black king.",
+    "explanation": "Bb5 creates an absolute pin: the c6-knight cannot move without exposing the king on e8. Black's position becomes passive and d7 becomes a target."
+  },
+  {
+    "id": "ps-004",
+    "concept": "Pin and skewer",
+    "difficulty": "intermediate",
+    "fen": "r1bqk2r/ppp2ppp/2n5/1B2p3/3P4/2N5/PPP2PPP/R1BQK1NR w Kkq - 0 6",
+    "correct_moves": ["d4d5"],
+    "instruction": "White to move. The c6-knight is pinned by your bishop on b5. Pile on it.",
+    "explanation": "d5 attacks the pinned knight with a pawn. A pinned piece cannot run, so Black must defend it again or concede material."
+  },
+  {
+    "id": "ps-005",
+    "concept": "Pin and skewer",
+    "difficulty": "advanced",
+    "fen": "r1bqk2r/pppn1ppp/8/1B6/8/5N2/PPPPPPPP/RNBQK2R w - - 0 1",
+    "correct_moves": ["f3e5", "b5d7"],
+    "instruction": "White to move. The d7-knight is pinned against the king. Attack or capture it.",
+    "explanation": "Ne5 piles another attacker onto the pinned d7-knight (Bxd7 is also strong): pinned pieces cannot move, so Black must defend passively or lose material."
+  },
+  {
+    "id": "pp-001",
+    "concept": "Passed pawn",
+    "difficulty": "beginner",
+    "fen": "6k1/5ppp/8/1P6/8/8/5PPP/6K1 w - - 0 1",
+    "correct_moves": ["b5b6"],
+    "instruction": "White to move. The b-pawn is passed — nothing can stop it. Run it.",
+    "explanation": "b6 advances the passed pawn. The black king is stuck guarding the kingside and can never catch the b-pawn, which will promote."
+  },
+  {
+    "id": "pp-002",
+    "concept": "Passed pawn",
+    "difficulty": "beginner",
+    "fen": "6k1/1P4pp/8/8/8/8/5K2/8 w - - 0 1",
+    "correct_moves": ["b7b8q"],
+    "instruction": "White to move. The passed pawn is one step from promotion — make a queen.",
+    "explanation": "b8=Q promotes to a queen on the back rank. The new queen will dominate the board and quickly force checkmate against the lone black king."
+  },
+  {
+    "id": "pp-003",
+    "concept": "Passed pawn",
+    "difficulty": "intermediate",
+    "fen": "6k1/5ppp/8/4P3/8/8/5PPP/4R1K1 w - - 0 1",
+    "correct_moves": ["e5e6"],
+    "instruction": "White to move. The e-pawn is passed and supported by the rook. Push it.",
+    "explanation": "e6 advances the rook-supported passed pawn. The rook on e1 clears the file behind it, escorting the pawn to promotion."
+  },
+  {
+    "id": "pp-004",
+    "concept": "Passed pawn",
+    "difficulty": "intermediate",
+    "fen": "3k4/1P6/3p4/8/8/8/8/4K3 w - - 0 1",
+    "correct_moves": ["b7b8q", "b7b8r"],
+    "instruction": "White to move. Promote the passed pawn — and note the promotion square gives check.",
+    "explanation": "b8=Q+ promotes and checks the king on d8 along the eighth rank, gaining a tempo so the new queen consolidates before Black can organize."
+  },
+  {
+    "id": "pp-005",
+    "concept": "Passed pawn",
+    "difficulty": "advanced",
+    "fen": "4k3/8/8/4P3/3K4/8/8/8 w - - 0 1",
+    "correct_moves": ["d4d5"],
+    "instruction": "White to move. King and pawn must work together — take the direct route to support the passer.",
+    "explanation": "Kd5 escorts the passed pawn: the king controls d6 and e6, gains the opposition, and shepherds the pawn to promotion. This king-and-pawn technique is essential endgame knowledge."
+  },
+  {
+    "id": "br-001",
+    "concept": "Back-rank weakness",
+    "difficulty": "beginner",
+    "fen": "6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1",
+    "correct_moves": ["d1d8"],
+    "instruction": "White to move. Deliver back-rank checkmate with the rook.",
+    "explanation": "Rd8# is checkmate. The black king is trapped by its own pawns on f7, g7, and h7 — a classic back-rank mate."
+  },
+  {
+    "id": "br-002",
+    "concept": "Back-rank weakness",
+    "difficulty": "beginner",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+    "correct_moves": ["d1d8"],
+    "instruction": "White to move. The queen delivers the same back-rank mate.",
+    "explanation": "Qd8# is checkmate: the queen controls the whole eighth rank and the black king is sealed in by its own pawns."
+  },
+  {
+    "id": "br-003",
+    "concept": "Back-rank weakness",
+    "difficulty": "intermediate",
+    "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R1RK1 w - - 0 1",
+    "correct_moves": ["d1d8"],
+    "instruction": "White to move. The black rook guards the back rank — but it is itself undefended. Remove the guard with mate.",
+    "explanation": "Rxd8# captures the back-rank defender with checkmate. Nothing can recapture, and the king has no luft: the mate lands at once."
+  },
+  {
+    "id": "br-004",
+    "concept": "Back-rank weakness",
+    "difficulty": "intermediate",
+    "fen": "3r2k1/5p2/6p1/8/8/8/5PPP/3R3K w - - 0 1",
+    "correct_moves": ["d1d8"],
+    "instruction": "White to move. Black has luft at h7, so the invasion wins material rather than mating.",
+    "explanation": "Rxd8+ wins a whole rook: nothing recaptures, and after the king steps to h7 White is simply a rook up."
+  },
+  {
+    "id": "br-005",
+    "concept": "Back-rank weakness",
+    "difficulty": "advanced",
+    "fen": "5rk1/5ppp/8/4N3/3Q4/8/8/6K1 w - - 0 1",
+    "correct_moves": ["e5f7"],
+    "instruction": "White to move. The black king is suffocated by its own rook and pawns. Find mate in one.",
+    "explanation": "Nxf7# is a smothered mate: the king on g8 is boxed in by its own rook on f8 and pawns on f7, g7, and h7, and the queen on d5 guards the knight."
+  }
+]
