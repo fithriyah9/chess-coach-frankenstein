@@ -1,0 +1,19 @@
+# Render Blueprint — free web service running the Docker image
+# (the image bundles Stockfish, which the engine endpoints need).
+# Free tier notes: the service sleeps after ~15 min idle and cold-starts
+# on the next request (~30-60 s); open the URL once before judging so it
+# is warm. Public URL will be https://chess-coach-frankenstein.onrender.com
+services:
+  - type: web
+    name: chess-coach-frankenstein
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: ENGINE_DEPTH
+        value: "12"
+      - key: COACH_PROVIDER
+        value: local
+      - key: SECRET_KEY
+        generateValue: true
