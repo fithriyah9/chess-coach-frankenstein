@@ -27,4 +27,4 @@ USER appuser
 EXPOSE 10000
 
 # PaaS hosts inject $PORT; default to 10000 (Render's default) locally.
-CMD ["sh", "-c", "gunicorn run:app --bind 0.0.0.0:${PORT:-10000} --workers 2 --timeout 120"]
+CMD ["sh", "-c", "gunicorn run:app --bind 0.0.0.0:${PORT:-7860} --workers 2 --timeout 120"]
